@@ -1,1 +1,60 @@
 # Corporate IS - Lab 1
+
+Django + PostgreSQL (in Docker) project with a first app, "employees", managed through the Django admin panel.
+
+## Stack
+
+- Python 3, Django 5.2
+- PostgreSQL 16 in Docker Compose
+- python-dotenv for settings
+
+## How to run
+
+1. Clone the repository and go into the folder:
+
+        git clone https://github.com/Soofthearted/corporate-is-lab1.git
+        cd corporate-is-lab1
+
+2. Create and activate a virtual environment (Windows PowerShell):
+
+        python -m venv venv
+        venv\Scripts\Activate.ps1
+
+3. Install the dependencies:
+
+        pip install -r requirements.txt
+
+4. Create a file named `.env` in the project root with this content:
+
+        POSTGRES_DB=corporate_is
+        POSTGRES_USER=corporate_is
+        POSTGRES_PASSWORD=corporate_is_password
+        POSTGRES_HOST=localhost
+        POSTGRES_PORT=5433
+
+5. Start the database (Docker Desktop must be running):
+
+        docker compose up -d
+
+6. Apply migrations and create an admin user:
+
+        python manage.py migrate
+        python manage.py createsuperuser
+
+7. Start the server and open http://127.0.0.1:8000/admin/ :
+
+        python manage.py runserver
+
+## Project idea: Store Inventory System
+
+A small information system for a retail store. It keeps track of what is in stock and who handled it.
+
+Main data:
+
+- Employee - store staff (already implemented in this lab)
+- Category - groups of products (for example drinks, snacks)
+- Supplier - companies that deliver products
+- Product - name, price, category, supplier, quantity in stock
+- StockMovement - each delivery or sale, with date, quantity and the employee who recorded it
+
+Planned features: manage all data through the admin panel, then expose it as an API with Django REST Framework and add a React interface.
