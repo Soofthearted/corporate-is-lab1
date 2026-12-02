@@ -108,3 +108,8 @@ Example requests (Windows PowerShell):
         # delete an employee
 
         Invoke-RestMethod -Method Delete -Uri http://127.0.0.1:8000/api/employees/2/
+
+        ## Why the database had to be recreated
+
+        The database had to be recreated because the custom user model was added after the database already existed with Django's default auth_user table.
+        Since applied migrations can't be reordered, the only safe fix in a learning project is to delete the database and run all migrations again from scratch.
