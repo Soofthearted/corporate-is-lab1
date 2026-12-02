@@ -58,3 +58,53 @@ Main data:
 - StockMovement - each delivery or sale, with date, quantity and the employee who recorded it
 
 Planned features: manage all data through the admin panel, then expose it as an API with Django REST Framework and add a React interface.
+
+## REST API (Lab 2)
+
+
+
+The project now has a Department model linked to Employee and a REST API built with Django REST Framework.
+
+
+
+Start the server (see "How to run" above), then open these addresses in a browser:
+
+
+
+- http://127.0.0.1:8000/api/employees/
+
+- http://127.0.0.1:8000/api/departments/
+
+- http://127.0.0.1:8000/api/employees/1/ (one employee by id)
+
+
+
+Supported requests: GET (read), POST (create), PATCH (partial update), DELETE (remove).
+
+
+
+Example requests (Windows PowerShell):
+
+
+
+        # list employees
+
+        Invoke-RestMethod http://127.0.0.1:8000/api/employees/
+
+
+
+        # create an employee
+
+        Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/employees/ -ContentType "application/json" -Body '{"full_name": "Ivanova Anna", "position": "Manager", "hired_at": "2026-09-15", "department": 1}'
+
+
+
+        # update a position
+
+        Invoke-RestMethod -Method Patch -Uri http://127.0.0.1:8000/api/employees/1/ -ContentType "application/json" -Body '{"position": "Senior Manager"}'
+
+
+
+        # delete an employee
+
+        Invoke-RestMethod -Method Delete -Uri http://127.0.0.1:8000/api/employees/2/
