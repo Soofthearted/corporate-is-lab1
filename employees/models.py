@@ -35,7 +35,8 @@ class Employee(models.Model):
     department = models.ForeignKey(
 
         Department,
-
+        #SET_NULL: Keep employees if thier department is deleted
+        
         on_delete=models.SET_NULL,
 
         null=True,
