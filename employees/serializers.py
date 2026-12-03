@@ -1,6 +1,8 @@
 from rest_framework import serializers
 
-from .models import Employee, Department
+
+
+from .models import Department, Employee
 
 
 
@@ -20,8 +22,34 @@ class DepartmentSerializer(serializers.ModelSerializer):
 
 class EmployeeSerializer(serializers.ModelSerializer):
 
+    department_name = serializers.CharField(
+
+        source="department.name", read_only=True, allow_null=True
+
+    )
+
+
+
     class Meta:
 
         model = Employee
 
-        fields = ["id", "full_name", "position", "hired_at", "email", "is_active", "department"]
+        fields = [
+
+            "id",
+
+            "full_name",
+
+            "position",
+
+            "hired_at",
+
+            "email",
+
+            "is_active",
+
+            "department",
+
+            "department_name",
+
+        ]

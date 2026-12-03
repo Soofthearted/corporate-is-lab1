@@ -113,3 +113,11 @@ Example requests (Windows PowerShell):
 
         The database had to be recreated because the custom user model was added after the database already existed with Django's default auth_user table.
         Since applied migrations can't be reordered, the only safe fix in a learning project is to delete the database and run all migrations again from scratch.
+
+        ## N+1 в /api/employees/
+
+
+
+До исправления: 17 SQL-запросов (13 похожих, 13 дубликатов).
+
+После select_related("department"): 4 запроса.
