@@ -121,3 +121,26 @@ Example requests (Windows PowerShell):
 До исправления: 17 SQL-запросов (13 похожих, 13 дубликатов).
 
 После select_related("department"): 4 запроса.
+
+## Running in Docker
+
+1. Copy the example settings and fill in SECRET_KEY and the passwords:
+
+        copy .env.example .env
+
+2. Build and start everything:
+
+        docker compose up -d --build
+        docker compose exec web python manage.py migrate
+        docker compose exec web python manage.py createsuperuser
+
+Site: http://localhost:8000/, admin panel: http://localhost:8000/admin/
+
+For development on the host (IDE, pre-commit):
+
+        python -m venv venv
+        venv\Scripts\Activate.ps1
+        pip install -r requirements/dev.txt
+        pre-commit install
+
+Branches: `main` - releases, `develop` - development, tasks - `feature/*` from `develop`.
