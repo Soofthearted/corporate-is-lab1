@@ -97,4 +97,4 @@ class ReviewCreateView(LoginRequiredMixin, View):
         else:
             messages.error(request, "Отзыв не сохранён: проверьте оценку и текст.")
 
-        return redirect
+        return redirect(product)
