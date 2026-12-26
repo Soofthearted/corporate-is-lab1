@@ -159,5 +159,13 @@ LOGGING = {
     "loggers": {
         "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
         "employees": {"handlers": ["console"], "level": LOG_LEVEL, "propagate": False},
+        "orders": {"handlers": ["console"], "level": LOG_LEVEL, "propagate": False},
     },
 }
+
+
+EMAIL_HOST = env("EMAIL_HOST", default="localhost")
+
+EMAIL_PORT = env.int("EMAIL_PORT", default=1025)
+
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Shop <shop@example.com>")
