@@ -144,3 +144,5 @@ For development on the host (IDE, pre-commit):
         pre-commit install
 
 Branches: `main` - releases, `develop` - development, tasks - `feature/*` from `develop`.
+## Promo codes and cancelled orders
+Right now cancelling an order does not return the promo code use, and I think this is not right for the business. A cancelled order means the customer never received the goods, so the company never actually gave the discount. With a limit like 2 uses, one cancelled order would block a real customer from using the code. A better rule would be to decrease used_count when an order is cancelled, which would be a small change in change_status().
