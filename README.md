@@ -121,3 +121,50 @@ Example requests (Windows PowerShell):
 До исправления: 17 SQL-запросов (13 похожих, 13 дубликатов).
 
 После select_related("department"): 4 запроса.
+
+## Running in Docker
+
+1. Copy the example settings and fill in SECRET_KEY and the passwords:
+
+        copy .env.example .env
+
+2. Build and start everything:
+
+        docker compose up -d --build
+        docker compose exec web python manage.py migrate
+        docker compose exec web python manage.py createsuperuser
+
+Site: http://localhost:8000/, admin panel: http://localhost:8000/admin/
+
+For development on the host (IDE, pre-commit):
+
+        python -m venv venv
+        venv\Scripts\Activate.ps1
+        pip install -r requirements/dev.txt
+        pre-commit install
+
+Branches: `main` - releases, `develop` - development, tasks - `feature/*` from `develop`.
+## Promo codes and cancelled orders
+Right now cancelling an order does not return the promo code use, and I think this is not right for the business. A cancelled order means the customer never received the goods, so the company never actually gave the discount. With a limit like 2 uses, one cancelled order would block a real customer from using the code. A better rule would be to decrease used_count when an order is cancelled, which would be a small change in change_status().
+
+## Tests and coverage
+
+Run all tests (fast settings with a quick password hasher):
+
+        docker compose exec web python manage.py test --settings=config.settings.test
+
+Run the tests with coverage and show the report:
+
+        docker compose exec web coverage run manage.py test --settings=config.settings.test
+        docker compose exec web coverage report
+
+Current result: 31 tests, all passing, in about 0.8 seconds. Test coverage: 86%.
+The least covered parts are the seed_catalog command and some error branches in the cart views.
+
+## REST API
+
+- Get a token: POST /api/auth/token/ with username and password (the access token lives 15 minutes, refresh with /api/auth/token/refresh/)
+- Cart: /api/cart/, /api/cart/items/
+- Orders: /api/orders/ (list, create), /api/orders/<id>/cancel/, /api/orders/<id>/status/ (managers only)
+- Catalog: /api/catalog/products/, /api/catalog/categories/ (open to everyone)
+- Everything else requires a login. The employees API needs the view_employee permission.
