@@ -179,7 +179,7 @@ class CatalogApiTests(CatalogTestCase):
 
         url = f"/api/catalog/products/{self.laptop.slug}/reviews/"
 
-        self.assertEqual(self.api.post(url, {"rating": 4, "text": "ok"}).status_code, 403)
+        self.assertEqual(self.api.post(url, {"rating": 4, "text": "ok"}).status_code, 401)
 
         self.api.force_authenticate(self.user)
 

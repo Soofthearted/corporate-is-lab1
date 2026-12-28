@@ -52,6 +52,9 @@ def place_order(
     if not items:
         raise OrderError("Корзина пуста.")
 
+    if delivery_method == Order.Delivery.COURIER and not address.strip():
+        raise OrderError("Для доставки курьером укажите адрес.")
+
     # Блокируем строки товаров до конца транзакции. Порядок по pk защищает от взаимоблокировок
 
     products = {
