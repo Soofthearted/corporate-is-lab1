@@ -31,7 +31,7 @@ class ForeignOrderCancelTests(APITestCase):
             "/api/orders/",
             {
                 "full_name": "Владелец",
-                "phone": "+7913",
+                "phone": "8 (913) 000-00-00",
                 "email": "owner@example.com",
                 "delivery_method": "pickup",
             },
